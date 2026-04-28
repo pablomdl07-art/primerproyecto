@@ -1,0 +1,354 @@
+/* ─── Reset y variables ─────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary    : #007AFF;
+  --danger     : #FF3B30;
+  --success    : #34C759;
+  --bg         : #F2F2F7;
+  --surface    : #FFFFFF;
+  --text       : #1C1C1E;
+  --text-sec   : #6C6C70;
+  --border     : #D1D1D6;
+  --radius     : 13px;
+  --radius-sm  : 9px;
+  --shadow     : 0 1px 4px rgba(0,0,0,.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg      : #000000;
+    --surface : #1C1C1E;
+    --text    : #FFFFFF;
+    --text-sec: #8E8E93;
+    --border  : #38383A;
+    --shadow  : 0 1px 6px rgba(0,0,0,.35);
+  }
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 0 16px env(safe-area-inset-bottom, 24px);
+}
+
+/* ─── Cabecera ──────────────────────────────────────────────────────────── */
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+  gap: 10px;
+}
+
+header h1 {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+}
+
+/* ─── Indicador de estado ───────────────────────────────────────────────── */
+
+.status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+
+.status.connected {
+  background: #D1FAE5;
+  color: #065F46;
+}
+.status.disconnected {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+.status.connecting {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+@media (prefers-color-scheme: dark) {
+  .status.connected    { background: #052e16; color: #86efac; }
+  .status.disconnected { background: #2d0a0a; color: #fca5a5; }
+  .status.connecting   { background: #2c1a00; color: #fcd34d; }
+}
+
+/* ─── Selector de modo ──────────────────────────────────────────────────── */
+
+.mode-toggle {
+  display: flex;
+  background: var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 9px 6px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-sec);
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mode-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+/* ─── Hint de modo ──────────────────────────────────────────────────────── */
+
+.mode-hint {
+  font-size: 13px;
+  color: var(--text-sec);
+  text-align: center;
+  margin-bottom: 12px;
+  min-height: 18px;
+  transition: opacity .2s;
+}
+
+/* ─── Textarea principal ────────────────────────────────────────────────── */
+
+textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.55;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color .2s;
+  margin-bottom: 12px;
+  -webkit-appearance: none;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+}
+
+textarea::placeholder {
+  color: var(--text-sec);
+}
+
+/* ─── Fila de acciones ──────────────────────────────────────────────────── */
+
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  flex: 1;
+  padding: 15px 10px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+}
+
+.btn:active {
+  opacity: .82;
+  transform: scale(0.97);
+}
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-danger  { background: var(--danger);  color: #fff; }
+
+/* ─── Teclas especiales ─────────────────────────────────────────────────── */
+
+.special-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.key-btn {
+  padding: 17px 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  line-height: 1;
+}
+
+.key-btn:active {
+  background: var(--border);
+  transform: scale(0.95);
+}
+
+/* Las tres teclas de flecha del fondo son más pequeñas visualmente */
+.special-keys .key-btn:nth-child(n+7) {
+  font-size: 20px;
+  padding: 14px 8px;
+}
+
+/* ─── Toast ─────────────────────────────────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(28, 28, 30, 0.92);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 999;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 90vw;
+  text-align: center;
+  transition: opacity .25s;
+}
+
+.toast.hidden {
+  opacity: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toast {
+    background: rgba(200, 200, 210, 0.9);
+    color: #1C1C1E;
+  }
+}
+
+/* ─── Botón secundario (clic izq/der ratón) ─────────────────────────────── */
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:active {
+  background: var(--border);
+}
+
+/* ─── Trackpad ──────────────────────────────────────────────────────────── */
+
+.trackpad {
+  width: 100%;
+  height: 220px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  /* Desactiva scroll y selección dentro del área táctil */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color .15s;
+}
+
+.trackpad.touching {
+  border-color: var(--primary);
+}
+
+.trackpad-hint {
+  color: var(--text-sec);
+  font-size: 13px;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+  line-height: 1.6;
+}
+
+/* ─── Botones de ratón ───────────────────────────────────────────────────── */
+
+.mouse-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* ─── Slider de sensibilidad ────────────────────────────────────────────── */
+
+.sensitivity-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sensitivity-label {
+  font-size: 14px;
+  color: var(--text-sec);
+  flex-shrink: 0;
+}
+
+.sensitivity-row input[type="range"] {
+  flex: 1;
+  height: 6px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+#sensitivity-val {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 28px;
+  text-align: right;
+  color: var(--primary);
+}

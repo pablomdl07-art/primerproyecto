@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#007AFF" />
+  <title>Teclado Remoto</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Cabecera ─────────────────────────────── -->
+    <header>
+      <h1>🎹 Teclado Remoto</h1>
+      <div id="status" class="status connecting">Conectando…</div>
+    </header>
+
+    <!-- ── Contenido principal ──────────────────── -->
+    <main>
+
+      <!-- Selector de modo -->
+      <div class="mode-toggle" role="tablist" aria-label="Modo de entrada">
+        <button
+          id="btn-mode-realtime"
+          class="mode-btn active"
+          role="tab"
+          aria-selected="true"
+          onclick="setMode('realtime')"
+        >⚡ Tiempo real</button>
+        <button
+          id="btn-mode-send"
+          class="mode-btn"
+          role="tab"
+          aria-selected="false"
+          onclick="setMode('send')"
+        >📤 Enviar todo</button>
+        <button
+          id="btn-mode-trackpad"
+          class="mode-btn"
+          role="tab"
+          aria-selected="false"
+          onclick="setMode('trackpad')"
+        >🖱️ Ratón</button>
+      </div>
+
+      <!-- Descripción del modo activo -->
+      <p id="mode-hint" class="mode-hint">
+        Escribe abajo — cada carácter se envía al Mac al instante
+      </p>
+
+      <!-- ── Contenido: Teclado (modos realtime y send) ── -->
+      <div id="keyboard-content">
+
+        <!-- Área de texto principal -->
+        <textarea
+          id="main-input"
+          placeholder="Toca aquí y empieza a escribir…"
+          rows="5"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-label="Área de texto principal"
+        ></textarea>
+
+        <!-- Botones de acción -->
+        <div class="action-row">
+          <button class="btn btn-primary" onclick="sendText()" aria-label="Enviar texto al Mac">
+            📤 Enviar texto
+          </button>
+          <button class="btn btn-danger" onclick="clearInput()" aria-label="Limpiar área de texto">
+            🗑️ Limpiar
+          </button>
+        </div>
+
+        <!-- Teclas especiales -->
+        <div class="special-keys" aria-label="Teclas especiales">
+          <button class="key-btn" onclick="pressKey('backspace')" aria-label="Borrar">⌫ Borrar</button>
+          <button class="key-btn" onclick="pressKey('enter')"    aria-label="Enter">⏎ Enter</button>
+          <button class="key-btn" onclick="pressSpace()"         aria-label="Espacio">␣ Espacio</button>
+          <button class="key-btn" onclick="pressKey('tab')"      aria-label="Tabulador">⇥ Tab</button>
+          <button class="key-btn" onclick="pressKey('escape')"   aria-label="Escape">Esc</button>
+          <button class="key-btn" onclick="pressKey('up')"       aria-label="Flecha arriba">↑</button>
+          <button class="key-btn" onclick="pressKey('left')"     aria-label="Flecha izquierda">←</button>
+          <button class="key-btn" onclick="pressKey('down')"     aria-label="Flecha abajo">↓</button>
+          <button class="key-btn" onclick="pressKey('right')"    aria-label="Flecha derecha">→</button>
+        </div>
+
+      </div><!-- /#keyboard-content -->
+
+      <!-- ── Contenido: Trackpad / Ratón ─────────── -->
+      <div id="trackpad-content" style="display:none">
+
+        <!-- Área táctil -->
+        <div id="trackpad" class="trackpad" role="application" aria-label="Trackpad — desliza para mover el cursor">
+          <p class="trackpad-hint">Desliza para mover &nbsp;·&nbsp; Tap = clic &nbsp;·&nbsp; 2× tap = doble clic</p>
+        </div>
+
+        <!-- Botones de ratón -->
+        <div class="mouse-buttons">
+          <button class="btn btn-secondary" onclick="mouseClick('left')"  aria-label="Clic izquierdo">← Clic izq.</button>
+          <button class="btn btn-secondary" onclick="mouseClick('right')" aria-label="Clic derecho">Clic der. →</button>
+        </div>
+
+        <!-- Slider de sensibilidad -->
+        <div class="sensitivity-row">
+          <span class="sensitivity-label">Sensibilidad</span>
+          <input
+            type="range"
+            id="sensitivity"
+            min="1"
+            max="5"
+            step="0.5"
+            value="2"
+            aria-label="Sensibilidad del trackpad"
+          />
+          <span id="sensitivity-val">2×</span>
+        </div>
+
+      </div><!-- /#trackpad-content -->
+
+    </main>
+
+    <!-- ── Toast de notificaciones ──────────────── -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

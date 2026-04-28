@@ -1,0 +1,17 @@
+{
+  "name": "teclado-remoto",
+  "version": "1.0.0",
+  "description": "Usa tu móvil como teclado inalámbrico para el Mac",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.16.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "license": "MIT"
+}
